@@ -3,13 +3,13 @@
 ## 📖 Descrição
 Este projeto apresenta um pipeline completo de ciência de dados para o desenvolvimento de um modelo preditivo de altura de árvores a partir de dados do Inventário Florestal Nacional (IFN) para o estado de Mato Grosso. O estudo foca nas 10 espécies florestais mais frequentes, utilizando uma Rede Neural Artificial (RNA) para modelar as relações hipsométricas complexas, que são fundamentais para o manejo florestal.
 
-O fluxo de trabalho abrange desde a seleção e filtragem inicial dos dados, passando por uma análise exploratória detalhada, pré-processamento robusto (incluindo *one-hot encoding* e normalização) até a otimização de hiperparâmetros, treinamento e avaliação do modelo final.
+O fluxo de trabalho abrange desde a seleção e filtragem inicial dos dados, passando por uma análise exploratória detalhada, pré-processamento (incluindo *one-hot encoding* e normalização) até a otimização de hiperparâmetros, treinamento e avaliação do modelo final.
 
 ## 🧠 Objetivos
 * **Filtragem e Seleção:** Processar dados brutos do IFN para isolar variáveis dendrométricas e taxonômicas relevantes das 10 espécies de maior ocorrência.
 * **Análise Exploratória (AED):** Investigar a distribuição dos dados, identificar correlações entre variáveis e visualizar padrões para guiar a etapa de modelagem.
 * **Pré-processamento de Dados:** Preparar o conjunto de dados para a modelagem, aplicando técnicas de normalização e codificação de variáveis categóricas para garantir a performance do modelo.
-* **Desenvolvimento de Modelo Preditivo:** Implementar, treinar e otimizar uma Rede Neural Artificial para estimar a altura total (`HT`) das árvores com alta acurácia.
+* **Desenvolvimento de Modelo Preditivo:** Implementar, treinar e otimizar uma Rede Neural Artificial para estimar a altura totalmdas árvores com alta acurácia.
 * **Avaliação de Desempenho:** Mensurar a precisão do modelo final utilizando métricas estatísticas padrão (R², RMSE, MAE) na escala real (metros).
 
 ## ⚙️ Tecnologias Utilizadas
@@ -34,6 +34,7 @@ Este projeto utiliza um ecossistema de ferramentas tanto em R quanto em Python, 
 ## 📂 Estrutura do Repositório
 O projeto é organizado em scripts sequenciais, onde a saída de um passo serve como entrada para o seguinte.
 
+```bash
 /
 ├── data/                             # Contém os datasets brutos, intermediários e processados
 │   ├── ifn_MTteste.xlsx              # Dados brutos do IFN (input inicial)
@@ -51,6 +52,8 @@ O projeto é organizado em scripts sequenciais, onde a saída de um passo serve 
 ├── 03_pre_processamento_dados.r      # Script 3: Preparação final dos dados para modelagem
 ├── 04_modelagem_otimizacao_treinamento.py # Script 4: Otimização (Optuna) e treinamento da RNA (TensorFlow)
 └── 04_modelagem_otimizacao_treinamento.r  # Script 4 (Alternativa): Treinamento da RNA com H2O
+```
+
 
 
 ## 🚀 Como Executar o Projeto
@@ -62,8 +65,9 @@ O projeto é organizado em scripts sequenciais, onde a saída de um passo serve 
 
 **2. Clone o repositório:**
 
-git clone [URL-DO-SEU-REPOSITORIO]
-cd [NOME-DO-REPOSITORIO]
+git clone https://github.com/Ewerton-Florestal/Trabalho-RNA---Ewerton
+
+cd Trabalho-RNA---Ewerton
 
 
 **3. Configure o ambiente R:**
@@ -100,32 +104,33 @@ R - script 03_pre_processamento_dados.r
 python - 04_modelagem_otimizacao_treinamento.py (para a versão com TensorFlow e Optuna)
 
 OU R - script 04_modelagem_otimizacao_treinamento.r (para a versão com H2O)
-```bash
 
-📊 Resultados
+## 📊 Resultados
 
 O resultado final é um modelo de rede neural otimizado, capaz de prever a altura das árvores com base em suas características. O desempenho do modelo é avaliado na escala real (metros), e as principais métricas de saída são:
 
-Coeficiente de Determinação (R²): Indica a proporção da variância na altura que é previsível a partir das variáveis independentes.
+**Coeficiente de Determinação (R²):** Indica a proporção da variância na altura que é previsível a partir das variáveis independentes.
 
-Raiz do Erro Quadrático Médio (RMSE): Representa o desvio padrão dos resíduos (erros de predição) em metros.
+**Raiz do Erro Quadrático Médio (RMSE):** Representa o desvio padrão dos resíduos (erros de predição) em metros.
 
-Erro Absoluto Médio (MAE): Representa a média da magnitude dos erros de predição, também em metros.
+**Erro Absoluto Médio (MAE):** Representa a média da magnitude dos erros de predição, também em metros.
 
 O script de treinamento em Python salva os resultados detalhados, incluindo as métricas de treino/teste, gráficos de aprendizado e os melhores hiperparâmetros encontrados, na pasta results/.
 
-📚 Referências
+## 📚 Referências
 
 Fonte de Dados: Os dados utilizados neste projeto são derivados do Inventário Florestal Nacional (IFN) - Brasil.
 
-👨‍💻 Autor
+## 👨‍💻 Autor
 
 Ewerton Pinheiro 
 
 Engenheiro Florestal | Mestrando em Melhoramento Florestal e Inteligência Artificial
 
-📧 Contato: (ewertonsoutopinheiro@gmail.com)
+## 📧 Contato: 
 
-🪪 Licença
+**Email:** (ewertonsoutopinheiro@gmail.com)
+
+## 🪪 Licença
 
 Este projeto é distribuído sob a licença MIT.
